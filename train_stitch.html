@@ -1,0 +1,448 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        input[type="range"]::-webkit-slider-thumb {
+            -webkit-appearance: none;
+            appearance: none;
+            width: 16px;
+            height: 16px;
+            background: #1d2b3e;
+            border-radius: 50%;
+            cursor: pointer;
+        }
+    </style>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "secondary-fixed": "#d4e3ff",
+                        "on-tertiary": "#ffffff",
+                        "on-secondary-fixed-variant": "#004883",
+                        "on-primary-fixed-variant": "#3a485c",
+                        "outline": "#75777d",
+                        "primary-fixed-dim": "#b9c7e0",
+                        "tertiary-container": "#334153",
+                        "background": "#f7f9fb",
+                        "surface-bright": "#f7f9fb",
+                        "inverse-surface": "#2d3133",
+                        "on-tertiary-fixed": "#0d1c2d",
+                        "tertiary": "#1c2b3c",
+                        "surface-container-high": "#e6e8ea",
+                        "on-error": "#ffffff",
+                        "secondary": "#0060ac",
+                        "primary-fixed": "#d5e3fd",
+                        "surface-tint": "#515f74",
+                        "primary-container": "#334155",
+                        "on-primary-fixed": "#0d1c2f",
+                        "surface-container-lowest": "#ffffff",
+                        "tertiary-fixed": "#d4e4fa",
+                        "tertiary-fixed-dim": "#b9c8de",
+                        "inverse-primary": "#b9c7e0",
+                        "inverse-on-surface": "#eff1f3",
+                        "on-background": "#191c1e",
+                        "on-secondary": "#ffffff",
+                        "surface-dim": "#d8dadc",
+                        "on-secondary-fixed": "#001c39",
+                        "secondary-fixed-dim": "#a4c9ff",
+                        "on-secondary-container": "#003c70",
+                        "on-surface": "#191c1e",
+                        "on-tertiary-fixed-variant": "#39485a",
+                        "on-primary": "#ffffff",
+                        "surface-container-highest": "#e0e3e5",
+                        "primary": "#1d2b3e",
+                        "on-error-container": "#93000a",
+                        "surface-variant": "#e0e3e5",
+                        "surface-container": "#eceef0",
+                        "outline-variant": "#c5c6cd",
+                        "surface-container-low": "#f2f4f6",
+                        "on-primary-container": "#9eadc5",
+                        "secondary-container": "#64a8fe",
+                        "on-tertiary-container": "#9eadc2",
+                        "on-surface-variant": "#44474c",
+                        "error": "#ba1a1a",
+                        "surface": "#f7f9fb",
+                        "error-container": "#ffdad6"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.125rem",
+                        "lg": "0.25rem",
+                        "xl": "0.5rem",
+                        "full": "0.75rem"
+                    },
+                    "spacing": {
+                        "lg": "24px",
+                        "xl": "40px",
+                        "xs": "4px",
+                        "md": "16px",
+                        "gutter": "24px",
+                        "unit": "4px",
+                        "sm": "8px",
+                        "container-max": "1280px"
+                    },
+                    "fontFamily": {
+                        "display-lg": ["Inter"],
+                        "body-sm": ["Inter"],
+                        "body-lg": ["Inter"],
+                        "label-md": ["Inter"],
+                        "body-md": ["Inter"],
+                        "headline-md": ["Inter"],
+                        "headline-lg": ["Inter"]
+                    },
+                    "fontSize": {
+                        "display-lg": ["48px", {"lineHeight": "1.1", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                        "body-sm": ["14px", {"lineHeight": "1.5", "fontWeight": "400"}],
+                        "body-lg": ["18px", {"lineHeight": "1.6", "fontWeight": "400"}],
+                        "label-md": ["12px", {"lineHeight": "1.2", "letterSpacing": "0.05em", "fontWeight": "600"}],
+                        "body-md": ["16px", {"lineHeight": "1.6", "fontWeight": "400"}],
+                        "headline-md": ["24px", {"lineHeight": "1.3", "fontWeight": "600"}],
+                        "headline-lg": ["32px", {"lineHeight": "1.2", "letterSpacing": "-0.01em", "fontWeight": "600"}]
+                    }
+                },
+            },
+        }
+    </script>
+</head>
+<body class="bg-background text-on-surface font-body-md antialiased">
+<!-- TopAppBar -->
+<header class="bg-white border-b border-slate-200 sticky top-0 z-50">
+<div class="flex justify-between items-center w-full px-6 h-16 max-w-7xl mx-auto">
+<div class="flex items-center gap-4">
+<span class="material-symbols-outlined text-slate-700 cursor-pointer hover:bg-slate-50 p-2 rounded-lg transition-colors" data-icon="menu">menu</span>
+<span class="text-lg font-bold text-slate-900 tracking-tight font-['Inter']">LetsGo Travel</span>
+</div>
+<nav class="hidden md:flex items-center gap-8">
+<a class="text-slate-900 font-bold font-['Inter'] text-sm" href="#">Search</a>
+<a class="text-slate-500 hover:text-slate-800 transition-colors font-['Inter'] text-sm" href="#">Bookings</a>
+<a class="text-slate-500 hover:text-slate-800 transition-colors font-['Inter'] text-sm" href="#">Wallet</a>
+<a class="text-slate-500 hover:text-slate-800 transition-colors font-['Inter'] text-sm" href="#">Support</a>
+</nav>
+<div class="flex items-center gap-3">
+<div class="w-8 h-8 rounded-full bg-slate-200 flex items-center justify-center overflow-hidden border border-slate-300">
+<img class="w-full h-full object-cover" data-alt="A professional corporate portrait of a travel manager in a sleek, minimalist office setting. High-key soft lighting emphasizes a clean, modern aesthetic with a palette of whites and deep grays, reflecting the LetsGo Travel corporate identity of quiet confidence and premium service." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCKMfUv6aIMTNLPPPrS7FRJLtN47NbjUpTAUNuR3nGaje2D1Htu_98xgB3FZCS8Ak8laYhnOGtdJcsQEEiLEYafdMc17krMiM4sPWCqDQbnwyrySgGPp91_ZlbgGCxky9HxGPQB7tgLUuvk9xoXZMkQABJ008XxqHY6hN0BfRNxiRTCp3Ib-AzJFshyKrFqQ_dlJ4xLQcoxfQV2hee-TwtgfQhQj_CxqS3xHHwcN-ujSQfsuGbq17ioD27YXiJ-WaiNfZlOAk1HmO0W"/>
+</div>
+</div>
+</div>
+</header>
+<main class="max-w-7xl mx-auto px-6 py-10">
+<!-- Search Section -->
+<section class="mb-10">
+<div class="bg-white border border-slate-200 rounded-lg p-6 shadow-sm">
+<h1 class="text-headline-md font-headline-md text-primary mb-6">Find Your Journey</h1>
+<div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-6 gap-4 items-end">
+<div class="lg:col-span-1">
+<label class="block text-label-md font-label-md text-on-surface-variant mb-2">Source</label>
+<div class="relative">
+<span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-slate-400 text-sm" data-icon="location_on">location_on</span>
+<input class="w-full pl-9 pr-4 py-2 bg-white border border-outline-variant rounded focus:border-secondary focus:ring-1 focus:ring-secondary/20 outline-none transition-all text-body-md font-body-md" type="text" value="New York Penn"/>
+</div>
+</div>
+<div class="lg:col-span-1">
+<label class="block text-label-md font-label-md text-on-surface-variant mb-2">Destination</label>
+<div class="relative">
+<span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-slate-400 text-sm" data-icon="location_searching">location_searching</span>
+<input class="w-full pl-9 pr-4 py-2 bg-white border border-outline-variant rounded focus:border-secondary focus:ring-1 focus:ring-secondary/20 outline-none transition-all text-body-md font-body-md" type="text" value="Washington Union"/>
+</div>
+</div>
+<div class="lg:col-span-1">
+<label class="block text-label-md font-label-md text-on-surface-variant mb-2">Journey Date</label>
+<div class="relative">
+<span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-slate-400 text-sm" data-icon="calendar_today">calendar_today</span>
+<input class="w-full pl-9 pr-4 py-2 bg-white border border-outline-variant rounded focus:border-secondary focus:ring-1 focus:ring-secondary/20 outline-none transition-all text-body-md font-body-md" type="date" value="2024-10-24"/>
+</div>
+</div>
+<div class="lg:col-span-1">
+<label class="block text-label-md font-label-md text-on-surface-variant mb-2">Travel Class</label>
+<select class="w-full px-4 py-2 bg-white border border-outline-variant rounded focus:border-secondary focus:ring-1 focus:ring-secondary/20 outline-none transition-all text-body-md font-body-md appearance-none">
+<option>1-AC (First Class)</option>
+<option selected="">2-AC (Executive)</option>
+<option>3-AC (Standard AC)</option>
+<option>Sleeper</option>
+</select>
+</div>
+<div class="lg:col-span-2">
+<button class="w-full bg-primary text-white font-semibold py-2 px-6 rounded hover:bg-slate-800 active:scale-[0.98] transition-all flex items-center justify-center gap-2">
+<span class="material-symbols-outlined text-sm" data-icon="search">search</span>
+                            Search Trains
+                        </button>
+</div>
+</div>
+</div>
+</section>
+<!-- Two Column Layout -->
+<div class="grid grid-cols-1 md:grid-cols-4 gap-gutter">
+<!-- Filter Sidebar (1/4) -->
+<aside class="md:col-span-1 space-y-6">
+<div class="bg-white border border-slate-200 rounded-lg p-6">
+<div class="flex items-center justify-between mb-6">
+<h3 class="font-headline-md text-lg text-primary">Filters</h3>
+<button class="text-secondary text-label-md font-label-md hover:underline">Clear All</button>
+</div>
+<!-- Price Slider -->
+<div class="mb-8">
+<label class="block text-label-md font-label-md text-on-surface-variant mb-4 uppercase tracking-widest">Max Price</label>
+<input class="w-full h-1.5 bg-slate-100 rounded-lg appearance-none cursor-pointer accent-primary" max="500" min="20" type="range" value="350"/>
+<div class="flex justify-between mt-3 text-body-sm font-body-sm text-slate-500">
+<span>$20</span>
+<span class="font-bold text-primary">$350</span>
+<span>$500</span>
+</div>
+</div>
+<!-- Checkboxes -->
+<div class="space-y-4">
+<label class="block text-label-md font-label-md text-on-surface-variant mb-4 uppercase tracking-widest">Preferred Classes</label>
+<div class="flex items-center gap-3">
+<input checked="" class="w-4 h-4 text-secondary border-slate-300 rounded focus:ring-secondary" type="checkbox"/>
+<span class="text-body-md font-body-md text-on-surface">1-AC (First Class)</span>
+</div>
+<div class="flex items-center gap-3">
+<input checked="" class="w-4 h-4 text-secondary border-slate-300 rounded focus:ring-secondary" type="checkbox"/>
+<span class="text-body-md font-body-md text-on-surface">2-AC (Executive)</span>
+</div>
+<div class="flex items-center gap-3">
+<input class="w-4 h-4 text-secondary border-slate-300 rounded focus:ring-secondary" type="checkbox"/>
+<span class="text-body-md font-body-md text-on-surface">3-AC (Standard AC)</span>
+</div>
+<div class="flex items-center gap-3">
+<input class="w-4 h-4 text-secondary border-slate-300 rounded focus:ring-secondary" type="checkbox"/>
+<span class="text-body-md font-body-md text-on-surface">Sleeper</span>
+</div>
+</div>
+<div class="mt-8 pt-8 border-t border-slate-100">
+<label class="block text-label-md font-label-md text-on-surface-variant mb-4 uppercase tracking-widest">Departure Time</label>
+<div class="grid grid-cols-2 gap-2">
+<button class="px-2 py-2 border border-slate-200 rounded text-xs font-medium hover:bg-slate-50 transition-colors">Early Morning</button>
+<button class="px-2 py-2 border border-primary bg-primary text-white rounded text-xs font-medium">Afternoon</button>
+<button class="px-2 py-2 border border-slate-200 rounded text-xs font-medium hover:bg-slate-50 transition-colors">Evening</button>
+<button class="px-2 py-2 border border-slate-200 rounded text-xs font-medium hover:bg-slate-50 transition-colors">Night</button>
+</div>
+</div>
+</div>
+<!-- Banner/Ad Space -->
+<div class="relative rounded-lg overflow-hidden h-64 bg-primary group cursor-pointer">
+<img class="w-full h-full object-cover opacity-50 group-hover:scale-105 transition-transform duration-700" data-alt="A high-speed modern train moving through a lush, green landscape under a bright morning sun. The lighting is crisp and natural, with a professional architectural photography style that emphasizes speed and luxury travel in a corporate-friendly atmosphere." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDNrsm1IxWG8WEA5gzgANWvDlvvwyUmB-6t_QTW407DNlLgzjzlL3E3v0JLjgV4Npyi-B90hH9pEcrEXHM54OIczrzeX8IkOxZaKcUdZ3MXtYgj2yNnK8WRBR4XdoyCRwdzENLeiRthHblcqw3n7ALsdk77fEpr7Ebtf7qYq2mUFl8BmFQJeSEPB1dmCBABfFwRooAYJq-rw6wPK9SsAnleuUS6JFvGM8Kb3zlcgVCeGrXsbC7P2JA_W16fYhAJ5U4feSdDU3pyKT0q"/>
+<div class="absolute inset-0 p-6 flex flex-col justify-end">
+<p class="text-on-primary font-bold text-lg mb-1">Corporate Pass</p>
+<p class="text-white/80 text-sm">Save 15% on group bookings this quarter.</p>
+</div>
+</div>
+</aside>
+<!-- Results Grid (3/4) -->
+<div class="md:col-span-3 space-y-4">
+<div class="flex items-center justify-between mb-4 px-2">
+<p class="text-body-sm font-body-sm text-slate-500">Showing <span class="font-bold text-primary">12 Trains</span> from New York to Washington</p>
+<div class="flex items-center gap-2">
+<span class="text-label-md font-label-md text-on-surface-variant">SORT BY:</span>
+<select class="bg-transparent border-none text-body-sm font-bold text-primary focus:ring-0 cursor-pointer">
+<option>Earliest Departure</option>
+<option>Lowest Price</option>
+<option>Fastest Duration</option>
+</select>
+</div>
+</div>
+<!-- Train Card 1 -->
+<div class="bg-white border border-slate-200 rounded-lg p-6 hover:border-secondary-container transition-all group">
+<div class="flex flex-col lg:flex-row lg:items-center gap-6">
+<div class="flex-grow">
+<div class="flex items-center gap-3 mb-4">
+<span class="bg-slate-100 text-primary px-2 py-1 rounded text-[10px] font-bold tracking-widest uppercase">#2245 - Acela Express</span>
+<span class="bg-emerald-50 text-emerald-700 px-2 py-0.5 rounded-full text-[10px] font-bold flex items-center gap-1">
+<span class="material-symbols-outlined text-[12px]" data-icon="check_circle" data-weight="fill">check_circle</span>
+                                    ON TIME
+                                </span>
+</div>
+<div class="flex items-center justify-between md:justify-start md:gap-12">
+<div>
+<p class="text-headline-md font-headline-md text-primary">06:00 AM</p>
+<p class="text-body-sm text-slate-500">NY Penn Station</p>
+</div>
+<div class="flex flex-col items-center flex-grow md:flex-grow-0 md:w-32 px-4">
+<p class="text-[10px] font-bold text-slate-400 mb-1">2h 55m</p>
+<div class="w-full h-[1px] bg-slate-200 relative">
+<span class="material-symbols-outlined absolute left-1/2 -translate-x-1/2 -translate-y-1/2 bg-white text-slate-300" data-icon="train">train</span>
+</div>
+<p class="text-[10px] font-bold text-slate-400 mt-1">Non-stop</p>
+</div>
+<div>
+<p class="text-headline-md font-headline-md text-primary text-right md:text-left">08:55 AM</p>
+<p class="text-body-sm text-slate-500 text-right md:text-left">DC Union Station</p>
+</div>
+</div>
+</div>
+<div class="lg:w-48 lg:border-l border-slate-100 lg:pl-6 flex flex-row lg:flex-col justify-between items-center lg:items-start gap-4">
+<div>
+<p class="text-body-sm text-slate-500">Starting from</p>
+<p class="text-headline-md font-headline-md text-primary">$185.00</p>
+</div>
+<button class="bg-primary text-white font-bold py-2 px-6 rounded-lg hover:bg-slate-800 active:scale-95 transition-all w-full lg:w-auto">
+                                Book Now
+                            </button>
+</div>
+</div>
+<div class="mt-6 pt-4 border-t border-slate-50 flex flex-wrap gap-2">
+<span class="px-3 py-1 bg-slate-50 border border-slate-100 rounded text-xs font-medium text-slate-600">2-AC: <span class="text-emerald-600">42 Seats</span></span>
+<span class="px-3 py-1 bg-slate-50 border border-slate-100 rounded text-xs font-medium text-slate-600">1-AC: <span class="text-amber-600">08 Seats</span></span>
+<span class="px-3 py-1 bg-slate-50 border border-slate-100 rounded text-xs font-medium text-slate-400 cursor-not-allowed">3-AC: SOLD OUT</span>
+</div>
+</div>
+<!-- Train Card 2 -->
+<div class="bg-white border border-slate-200 rounded-lg p-6 hover:border-secondary-container transition-all group">
+<div class="flex flex-col lg:flex-row lg:items-center gap-6">
+<div class="flex-grow">
+<div class="flex items-center gap-3 mb-4">
+<span class="bg-slate-100 text-primary px-2 py-1 rounded text-[10px] font-bold tracking-widest uppercase">#2110 - Northeast Regional</span>
+<span class="bg-slate-50 text-slate-500 px-2 py-0.5 rounded-full text-[10px] font-bold flex items-center gap-1">
+<span class="material-symbols-outlined text-[12px]" data-icon="schedule">schedule</span>
+                                    SCHEDULED
+                                </span>
+</div>
+<div class="flex items-center justify-between md:justify-start md:gap-12">
+<div>
+<p class="text-headline-md font-headline-md text-primary">07:30 AM</p>
+<p class="text-body-sm text-slate-500">NY Penn Station</p>
+</div>
+<div class="flex flex-col items-center flex-grow md:flex-grow-0 md:w-32 px-4">
+<p class="text-[10px] font-bold text-slate-400 mb-1">3h 40m</p>
+<div class="w-full h-[1px] bg-slate-200 relative">
+<span class="material-symbols-outlined absolute left-1/2 -translate-x-1/2 -translate-y-1/2 bg-white text-slate-300" data-icon="train">train</span>
+</div>
+<p class="text-[10px] font-bold text-slate-400 mt-1">2 Stops</p>
+</div>
+<div>
+<p class="text-headline-md font-headline-md text-primary text-right md:text-left">11:10 AM</p>
+<p class="text-body-sm text-slate-500 text-right md:text-left">DC Union Station</p>
+</div>
+</div>
+</div>
+<div class="lg:w-48 lg:border-l border-slate-100 lg:pl-6 flex flex-row lg:flex-col justify-between items-center lg:items-start gap-4">
+<div>
+<p class="text-body-sm text-slate-500">Starting from</p>
+<p class="text-headline-md font-headline-md text-primary">$89.00</p>
+</div>
+<button class="bg-primary text-white font-bold py-2 px-6 rounded-lg hover:bg-slate-800 active:scale-95 transition-all w-full lg:w-auto">
+                                Book Now
+                            </button>
+</div>
+</div>
+<div class="mt-6 pt-4 border-t border-slate-50 flex flex-wrap gap-2">
+<span class="px-3 py-1 bg-slate-50 border border-slate-100 rounded text-xs font-medium text-slate-600">Sleeper: <span class="text-emerald-600">110 Seats</span></span>
+<span class="px-3 py-1 bg-slate-50 border border-slate-100 rounded text-xs font-medium text-slate-600">3-AC: <span class="text-emerald-600">64 Seats</span></span>
+<span class="px-3 py-1 bg-slate-50 border border-slate-100 rounded text-xs font-medium text-slate-600">2-AC: <span class="text-amber-600">12 Seats</span></span>
+</div>
+</div>
+<!-- Train Card 3 (Premium) -->
+<div class="bg-white border-2 border-primary/10 rounded-lg p-6 relative overflow-hidden group">
+<div class="absolute top-0 right-0 bg-primary text-white text-[10px] font-bold px-4 py-1 rounded-bl-lg uppercase tracking-tighter">Business Favorite</div>
+<div class="flex flex-col lg:flex-row lg:items-center gap-6">
+<div class="flex-grow">
+<div class="flex items-center gap-3 mb-4">
+<span class="bg-slate-100 text-primary px-2 py-1 rounded text-[10px] font-bold tracking-widest uppercase">#2251 - Acela Executive</span>
+<span class="bg-emerald-50 text-emerald-700 px-2 py-0.5 rounded-full text-[10px] font-bold flex items-center gap-1">
+<span class="material-symbols-outlined text-[12px]" data-icon="check_circle" data-weight="fill">check_circle</span>
+                                    ON TIME
+                                </span>
+</div>
+<div class="flex items-center justify-between md:justify-start md:gap-12">
+<div>
+<p class="text-headline-md font-headline-md text-primary">09:15 AM</p>
+<p class="text-body-sm text-slate-500">NY Penn Station</p>
+</div>
+<div class="flex flex-col items-center flex-grow md:flex-grow-0 md:w-32 px-4">
+<p class="text-[10px] font-bold text-slate-400 mb-1">2h 50m</p>
+<div class="w-full h-[1px] bg-slate-200 relative">
+<div class="absolute inset-0 bg-primary/20 scale-x-110"></div>
+<span class="material-symbols-outlined absolute left-1/2 -translate-x-1/2 -translate-y-1/2 bg-white text-primary" data-icon="train">train</span>
+</div>
+<p class="text-[10px] font-bold text-slate-400 mt-1">Non-stop</p>
+</div>
+<div>
+<p class="text-headline-md font-headline-md text-primary text-right md:text-left">12:05 PM</p>
+<p class="text-body-sm text-slate-500 text-right md:text-left">DC Union Station</p>
+</div>
+</div>
+</div>
+<div class="lg:w-48 lg:border-l border-slate-100 lg:pl-6 flex flex-row lg:flex-col justify-between items-center lg:items-start gap-4">
+<div>
+<p class="text-body-sm text-slate-500">Starting from</p>
+<p class="text-headline-md font-headline-md text-primary">$210.00</p>
+</div>
+<button class="bg-primary text-white font-bold py-2 px-6 rounded-lg hover:bg-slate-800 active:scale-95 transition-all w-full lg:w-auto shadow-lg shadow-primary/10">
+                                Book Now
+                            </button>
+</div>
+</div>
+<div class="mt-6 pt-4 border-t border-slate-50 flex flex-wrap gap-2">
+<span class="px-3 py-1 bg-primary text-white rounded text-xs font-medium">1-AC: <span class="text-secondary-fixed">04 Seats left</span></span>
+<span class="px-3 py-1 bg-slate-50 border border-slate-100 rounded text-xs font-medium text-slate-600">2-AC: <span class="text-emerald-600">21 Seats</span></span>
+<div class="ml-auto flex items-center gap-2 text-slate-400">
+<span class="material-symbols-outlined text-sm" data-icon="wifi">wifi</span>
+<span class="material-symbols-outlined text-sm" data-icon="restaurant">restaurant</span>
+<span class="material-symbols-outlined text-sm" data-icon="power">power</span>
+</div>
+</div>
+</div>
+</div>
+</div>
+</main>
+<!-- Standard Footer -->
+<footer class="bg-white border-t border-slate-200 mt-20 pt-16 pb-8">
+<div class="max-w-7xl mx-auto px-6">
+<div class="grid grid-cols-1 md:grid-cols-4 gap-12 mb-12">
+<div class="col-span-1 md:col-span-1">
+<span class="text-xl font-bold text-slate-900 tracking-tight font-['Inter'] mb-6 block">LetsGo Travel</span>
+<p class="text-body-sm text-slate-500 leading-relaxed">
+                        Redefining corporate mobility with efficiency and executive-level service since 2012. Trusted by Fortune 500 partners worldwide.
+                    </p>
+</div>
+<div>
+<h4 class="font-bold text-slate-900 mb-6 text-sm uppercase tracking-widest">Solutions</h4>
+<ul class="space-y-4 text-body-sm text-slate-600">
+<li><a class="hover:text-primary transition-colors" href="#">Corporate Booking</a></li>
+<li><a class="hover:text-primary transition-colors" href="#">Expense Management</a></li>
+<li><a class="hover:text-primary transition-colors" href="#">Group Logistics</a></li>
+<li><a class="hover:text-primary transition-colors" href="#">Travel Policy API</a></li>
+</ul>
+</div>
+<div>
+<h4 class="font-bold text-slate-900 mb-6 text-sm uppercase tracking-widest">Company</h4>
+<ul class="space-y-4 text-body-sm text-slate-600">
+<li><a class="hover:text-primary transition-colors" href="#">About Us</a></li>
+<li><a class="hover:text-primary transition-colors" href="#">Sustainability</a></li>
+<li><a class="hover:text-primary transition-colors" href="#">Careers</a></li>
+<li><a class="hover:text-primary transition-colors" href="#">Contact</a></li>
+</ul>
+</div>
+<div>
+<h4 class="font-bold text-slate-900 mb-6 text-sm uppercase tracking-widest">Support</h4>
+<ul class="space-y-4 text-body-sm text-slate-600">
+<li><a class="hover:text-primary transition-colors" href="#">Help Center</a></li>
+<li><a class="hover:text-primary transition-colors" href="#">Refund Policy</a></li>
+<li><a class="hover:text-primary transition-colors" href="#">Security</a></li>
+<li><a class="hover:text-primary transition-colors" href="#">Status</a></li>
+</ul>
+</div>
+</div>
+<div class="pt-8 border-t border-slate-100 flex flex-col md:flex-row justify-between items-center gap-4">
+<p class="text-label-md text-slate-400">© 2024 LetsGo Travel Inc. All rights reserved.</p>
+<div class="flex items-center gap-6">
+<a class="text-slate-400 hover:text-primary transition-colors" href="#">
+<span class="material-symbols-outlined text-lg" data-icon="language">language</span>
+</a>
+<a class="text-slate-400 hover:text-primary transition-colors" href="#">
+<span class="material-symbols-outlined text-lg" data-icon="share">share</span>
+</a>
+</div>
+</div>
+</div>
+</footer>
+</body></html>

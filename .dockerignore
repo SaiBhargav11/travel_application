@@ -1,0 +1,30 @@
+# Version control
+.git
+.gitignore
+
+# IDE files
+.classpath
+.project
+.settings/
+.tern-project
+
+# Stitch design files (not needed in image)
+*.zip
+bus_stitch.html
+cab_stitch.html
+flight_stitch.html
+hotel_stitch.html
+index_stitch.html
+train_stitch.html
+sources.txt
+
+# Eclipse build output (Docker rebuilds from source)
+build/
+WebContent/WEB-INF/classes/
+
+# Docs
+README.md
+LICENSE
+
+# Database dump (import separately into Railway)
+*.sql

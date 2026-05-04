@@ -1,0 +1,111 @@
+<!-- Payment Page -->
+<div ng-init="init()">
+<main class="max-w-4xl mx-auto px-4 md:px-6 py-12">
+    <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+        <!-- Order Summary -->
+        <div class="md:col-span-1">
+            <div class="bg-white border border-slate-200 rounded-xl p-6 shadow-sm sticky top-24">
+                <h3 class="font-bold text-primary text-lg mb-4">Order Summary</h3>
+                <div class="border-t border-slate-100 pt-4">
+                    <div class="flex justify-between items-center mb-4" ng-if="bookingType">
+                        <span class="text-sm text-slate-600">Amount to pay</span>
+                        <span class="text-2xl font-bold text-primary">₹{{paymentForm.amount}}</span>
+                    </div>
+                    <div ng-if="!bookingType" class="mb-4">
+                        <label class="block text-xs font-semibold text-slate-500 uppercase tracking-wider mb-2">Amount to pay (₹)</label>
+                        <input type="number" class="w-full px-4 py-3 border border-slate-200 rounded-lg focus:ring-2 focus:ring-secondary/20 focus:border-secondary outline-none" placeholder="Enter amount" ng-model="paymentForm.amount" min="1">
+                    </div>
+                </div>
+                <div class="mt-4 space-y-2">
+                    <button class="w-full py-3 text-left px-4 rounded-lg border transition-colors"
+                        ng-class="paymentForm.cardType=='Credit' ? 'border-secondary bg-blue-50 text-secondary font-semibold' : 'border-slate-200 text-slate-600 hover:bg-slate-50'"
+                        ng-click="paymentForm.cardType='Credit'">
+                        <span class="material-symbols-outlined text-sm align-middle mr-2">credit_card</span> Credit Card
+                    </button>
+                    <button class="w-full py-3 text-left px-4 rounded-lg border transition-colors"
+                        ng-class="paymentForm.cardType=='Debit' ? 'border-secondary bg-blue-50 text-secondary font-semibold' : 'border-slate-200 text-slate-600 hover:bg-slate-50'"
+                        ng-click="paymentForm.cardType='Debit'">
+                        <span class="material-symbols-outlined text-sm align-middle mr-2">account_balance</span> Debit Card
+                    </button>
+                </div>
+
+                <!-- Saved / Test Cards -->
+                <div class="mt-6 border-t border-slate-100 pt-4">
+                    <h4 class="text-xs font-semibold text-slate-500 uppercase tracking-wider mb-3">Saved Cards</h4>
+                    <div class="space-y-2">
+                        <div ng-repeat="card in savedCards"
+                             class="p-3 rounded-lg border cursor-pointer transition-colors"
+                             ng-class="selectedCard==card ? 'border-secondary bg-blue-50' : 'border-slate-200 hover:bg-slate-50'"
+                             ng-click="selectCard(card)">
+                            <div class="flex items-center gap-2">
+                                <span class="material-symbols-outlined text-base text-slate-400">{{card.cardType=='Credit' ? 'credit_card' : 'account_balance'}}</span>
+                                <div class="flex-1 min-w-0">
+                                    <p class="text-xs font-semibold text-primary truncate">{{card.cardholderName}}</p>
+                                    <p class="text-xs text-slate-400">****{{card.last4}} &bull; {{card.cardType}}</p>
+                                </div>
+                            </div>
+                        </div>
+                        <button class="w-full py-2 px-3 rounded-lg border border-dashed border-slate-300 text-slate-500 text-xs hover:bg-slate-50 transition-colors flex items-center justify-center gap-1"
+                                ng-click="startAddCard()">
+                            <span class="material-symbols-outlined text-sm">add</span> Add New Card
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Payment Form -->
+        <div class="md:col-span-2">
+            <div class="bg-white border border-slate-200 rounded-xl p-8 shadow-sm">
+                <div class="flex items-center justify-between mb-6">
+                    <h2 class="text-xl font-bold text-primary">{{showNewCardForm ? 'New Card Details' : 'Payment Details'}}</h2>
+                    <span ng-if="selectedCard" class="text-xs bg-green-100 text-green-700 px-2 py-1 rounded-full font-semibold">Card selected</span>
+                </div>
+
+                <!-- Test card hint banner -->
+                <div class="mb-5 p-3 bg-amber-50 border border-amber-200 rounded-lg text-xs text-amber-700" ng-if="showNewCardForm || !selectedCard">
+                    <span class="font-semibold">Test card:</span> Use card <span class="font-mono font-bold">1234567891234567</span>, name <span class="font-bold">Supreet Singh Soni</span>, expiry <span class="font-bold">2029-12-31</span>, CVV <span class="font-bold">7</span>, type Credit.
+                </div>
+
+                <div class="space-y-5">
+                    <div>
+                        <label class="block text-xs font-semibold text-slate-500 uppercase tracking-wider mb-2">Card Holder Name</label>
+                        <input type="text" class="w-full px-4 py-3 border border-slate-200 rounded-lg focus:ring-2 focus:ring-secondary/20 focus:border-secondary outline-none transition-all" placeholder="Name on card" ng-model="paymentForm.cardholderName">
+                    </div>
+                    <div>
+                        <label class="block text-xs font-semibold text-slate-500 uppercase tracking-wider mb-2">Card Number</label>
+                        <div class="relative">
+                            <span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-slate-400">credit_card</span>
+                            <input type="text" class="w-full pl-10 pr-4 py-3 border border-slate-200 rounded-lg focus:ring-2 focus:ring-secondary/20 focus:border-secondary outline-none transition-all" placeholder="1234567891234567" ng-model="paymentForm.cardNumber">
+                        </div>
+                    </div>
+                    <div class="grid grid-cols-2 gap-4">
+                        <div>
+                            <label class="block text-xs font-semibold text-slate-500 uppercase tracking-wider mb-2">Expiry Date <span class="text-slate-400 normal-case font-normal">(YYYY-MM-DD)</span></label>
+                            <input type="text" class="w-full px-4 py-3 border border-slate-200 rounded-lg focus:ring-2 focus:ring-secondary/20 focus:border-secondary outline-none transition-all" placeholder="2029-12-31" ng-model="paymentForm.cardExpiryDate">
+                        </div>
+                        <div>
+                            <label class="block text-xs font-semibold text-slate-500 uppercase tracking-wider mb-2">CVV</label>
+                            <input type="password" class="w-full px-4 py-3 border border-slate-200 rounded-lg focus:ring-2 focus:ring-secondary/20 focus:border-secondary outline-none transition-all" placeholder="***" ng-model="paymentForm.cvv" maxlength="4">
+                        </div>
+                    </div>
+
+                    <!-- Add Card button (only in add-card mode) -->
+                    <button ng-if="showNewCardForm" class="w-full bg-secondary text-white py-4 rounded-lg font-semibold text-lg hover:bg-blue-700 transition-colors mt-4" ng-click="addCard()">
+                        <span class="material-symbols-outlined text-sm align-middle mr-1">add_card</span> Save Card
+                    </button>
+
+                    <!-- Pay button (only during booking with a card selected) -->
+                    <button ng-if="!showNewCardForm" class="w-full bg-primary text-white py-4 rounded-lg font-semibold text-lg hover:bg-slate-800 transition-colors mt-4" ng-click="pay()">
+                        Pay ₹{{paymentForm.amount}}
+                    </button>
+                    <p class="text-xs text-slate-400 text-center mt-4 flex items-center justify-center gap-1">
+                        <span class="material-symbols-outlined text-sm">lock</span>
+                        Your payment information is encrypted and secure
+                    </p>
+                </div>
+            </div>
+        </div>
+    </div>
+</main>
+</div>

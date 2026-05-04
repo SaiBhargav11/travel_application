@@ -1,0 +1,39 @@
+<!-- Hotel Booking Details -->
+<div ng-init="init()">
+<main class="max-w-3xl mx-auto px-4 md:px-6 py-12">
+    <div class="bg-white border border-slate-200 rounded-xl p-8 shadow-sm">
+        <div class="flex items-center gap-3 mb-8">
+            <div class="w-12 h-12 bg-green-50 rounded-xl flex items-center justify-center">
+                <span class="material-symbols-outlined text-green-600 text-2xl">check_circle</span>
+            </div>
+            <div>
+                <h1 class="text-2xl font-bold text-primary">Booking Confirmed!</h1>
+                <p class="text-slate-500 text-sm">Your hotel has been successfully booked</p>
+            </div>
+        </div>
+        <div class="space-y-4">
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-4 p-4 bg-slate-50 rounded-lg">
+                <div><span class="text-xs font-semibold text-slate-500 uppercase">Booking ID</span><p class="font-medium text-primary">{{booking.bookingId}}</p></div>
+                <div><span class="text-xs font-semibold text-slate-500 uppercase">Transaction ID</span><p class="font-medium text-primary">{{booking.transactionId}}</p></div>
+                <div><span class="text-xs font-semibold text-slate-500 uppercase">Booking Date</span><p class="font-medium text-primary">{{booking.bookingDate}}</p></div>
+                <div><span class="text-xs font-semibold text-slate-500 uppercase">Booking Type</span><p class="font-medium text-primary">{{booking.bookingType}}</p></div>
+            </div>
+            <div class="border-t border-slate-100 pt-4">
+                <h3 class="font-bold text-primary mb-4">Hotel Details</h3>
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                    <div><span class="text-xs font-semibold text-slate-500 uppercase">Hotel</span><p class="font-medium">{{booking.entityName}}</p></div>
+                    <div><span class="text-xs font-semibold text-slate-500 uppercase">City</span><p class="font-medium">{{booking.city}}</p></div>
+                    <div><span class="text-xs font-semibold text-slate-500 uppercase">Check-In</span><p class="font-medium">{{booking.checkInDate}}</p></div>
+                    <div><span class="text-xs font-semibold text-slate-500 uppercase">Check-Out</span><p class="font-medium">{{booking.checkOutDate}}</p></div>
+                    <div><span class="text-xs font-semibold text-slate-500 uppercase">Rooms</span><p class="font-medium">{{booking.quantity}}</p></div>
+                    <div><span class="text-xs font-semibold text-slate-500 uppercase">Total Amount</span><p class="font-bold text-secondary text-lg">${{booking.totalFare}}</p></div>
+                </div>
+            </div>
+        </div>
+        <div class="mt-8 flex gap-4">
+            <a href="#/" class="flex-1 text-center bg-primary text-white py-3 rounded-lg font-semibold hover:bg-slate-800 transition-colors">Back to Home</a>
+            <a href="#/bookings" class="flex-1 text-center border border-slate-200 py-3 rounded-lg font-semibold text-primary hover:bg-slate-50 transition-colors">View All Bookings</a>
+        </div>
+    </div>
+</main>
+</div>

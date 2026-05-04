@@ -1,0 +1,454 @@
+<!DOCTYPE html>
+
+<html lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                    "tertiary-fixed": "#d4e4fa",
+                    "tertiary-fixed-dim": "#b9c8de",
+                    "inverse-primary": "#b9c7e0",
+                    "surface-container-lowest": "#ffffff",
+                    "on-background": "#191c1e",
+                    "inverse-on-surface": "#eff1f3",
+                    "on-error": "#ffffff",
+                    "secondary": "#0060ac",
+                    "primary-fixed": "#d5e3fd",
+                    "tertiary": "#1c2b3c",
+                    "surface-container-high": "#e6e8ea",
+                    "surface-tint": "#515f74",
+                    "primary-container": "#334155",
+                    "on-primary-fixed": "#0d1c2f",
+                    "tertiary-container": "#334153",
+                    "primary-fixed-dim": "#b9c7e0",
+                    "on-tertiary-fixed": "#0d1c2d",
+                    "background": "#f7f9fb",
+                    "surface-bright": "#f7f9fb",
+                    "inverse-surface": "#2d3133",
+                    "on-secondary-fixed-variant": "#004883",
+                    "on-primary-fixed-variant": "#3a485c",
+                    "secondary-fixed": "#d4e3ff",
+                    "on-tertiary": "#ffffff",
+                    "outline": "#75777d",
+                    "on-surface-variant": "#44474c",
+                    "secondary-container": "#64a8fe",
+                    "on-tertiary-container": "#9eadc2",
+                    "surface": "#f7f9fb",
+                    "error-container": "#ffdad6",
+                    "error": "#ba1a1a",
+                    "primary": "#1d2b3e",
+                    "on-error-container": "#93000a",
+                    "surface-container-highest": "#e0e3e5",
+                    "outline-variant": "#c5c6cd",
+                    "surface-container-low": "#f2f4f6",
+                    "on-primary-container": "#9eadc5",
+                    "surface-variant": "#e0e3e5",
+                    "surface-container": "#eceef0",
+                    "on-surface": "#191c1e",
+                    "on-tertiary-fixed-variant": "#39485a",
+                    "on-primary": "#ffffff",
+                    "surface-dim": "#d8dadc",
+                    "on-secondary": "#ffffff",
+                    "secondary-fixed-dim": "#a4c9ff",
+                    "on-secondary-container": "#003c70",
+                    "on-secondary-fixed": "#001c39"
+            },
+            "borderRadius": {
+                    "DEFAULT": "0.125rem",
+                    "lg": "0.25rem",
+                    "xl": "0.5rem",
+                    "full": "0.75rem"
+            },
+            "spacing": {
+                    "xs": "4px",
+                    "xl": "40px",
+                    "lg": "24px",
+                    "unit": "4px",
+                    "sm": "8px",
+                    "container-max": "1280px",
+                    "gutter": "24px",
+                    "md": "16px"
+            },
+            "fontFamily": {
+                    "headline-md": ["Inter"],
+                    "headline-lg": ["Inter"],
+                    "body-md": ["Inter"],
+                    "label-md": ["Inter"],
+                    "display-lg": ["Inter"],
+                    "body-sm": ["Inter"],
+                    "body-lg": ["Inter"]
+            },
+            "fontSize": {
+                    "headline-md": ["24px", {"lineHeight": "1.3", "fontWeight": "600"}],
+                    "headline-lg": ["32px", {"lineHeight": "1.2", "letterSpacing": "-0.01em", "fontWeight": "600"}],
+                    "body-md": ["16px", {"lineHeight": "1.6", "fontWeight": "400"}],
+                    "label-md": ["12px", {"lineHeight": "1.2", "letterSpacing": "0.05em", "fontWeight": "600"}],
+                    "display-lg": ["48px", {"lineHeight": "1.1", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                    "body-sm": ["14px", {"lineHeight": "1.5", "fontWeight": "400"}],
+                    "body-lg": ["18px", {"lineHeight": "1.6", "fontWeight": "400"}]
+            }
+          }
+        }
+      }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        input[type="range"]::-webkit-slider-thumb {
+            -webkit-appearance: none;
+            height: 16px;
+            width: 16px;
+            border-radius: 50%;
+            background: #1d2b3e;
+            cursor: pointer;
+            border: 2px solid white;
+            box-shadow: 0 1px 3px rgba(0,0,0,0.2);
+        }
+    </style>
+</head>
+<body class="bg-background font-body-md text-on-surface">
+<!-- TopAppBar Section -->
+<header class="bg-white dark:bg-slate-950 border-b border-slate-200 dark:border-slate-800 sticky top-0 z-50">
+<div class="flex justify-between items-center px-8 h-16 w-full max-w-7xl mx-auto font-['Inter'] antialiased">
+<div class="text-xl font-bold tracking-tight text-slate-900 dark:text-white">LetsGo Travel</div>
+<nav class="hidden md:flex items-center gap-8 h-full">
+<a class="text-slate-900 dark:text-white font-semibold border-b-2 border-slate-900 dark:border-white pb-4 h-full flex items-center" href="#">Search</a>
+<a class="text-slate-500 dark:text-slate-400 pb-4 h-full flex items-center hover:text-slate-800 dark:hover:text-slate-100 transition-colors duration-200" href="#">My Bookings</a>
+<a class="text-slate-500 dark:text-slate-400 pb-4 h-full flex items-center hover:text-slate-800 dark:hover:text-slate-100 transition-colors duration-200" href="#">Offers</a>
+<a class="text-slate-500 dark:text-slate-400 pb-4 h-full flex items-center hover:text-slate-800 dark:hover:text-slate-100 transition-colors duration-200" href="#">Support</a>
+</nav>
+<div class="flex items-center gap-4">
+<button class="p-2 text-slate-700 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 rounded-full transition-colors">
+<span class="material-symbols-outlined" data-icon="notifications">notifications</span>
+</button>
+<button class="p-2 text-slate-700 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 rounded-full transition-colors">
+<span class="material-symbols-outlined" data-icon="account_circle">account_circle</span>
+</button>
+</div>
+</div>
+</header>
+<!-- Horizontal Search Form -->
+<section class="bg-primary text-on-primary py-10">
+<div class="max-w-7xl mx-auto px-8">
+<div class="bg-surface-container-lowest p-6 rounded-lg shadow-sm grid grid-cols-1 md:grid-cols-4 lg:grid-cols-5 gap-4 items-end">
+<div class="space-y-2">
+<label class="font-label-md text-on-surface-variant block uppercase">Source</label>
+<div class="relative">
+<span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-outline" data-icon="location_on">location_on</span>
+<input class="w-full pl-10 pr-4 py-3 border border-outline-variant rounded bg-white text-on-surface focus:ring-2 focus:ring-secondary/20 focus:border-secondary outline-none transition-all" type="text" value="Terminal 1"/>
+</div>
+</div>
+<div class="space-y-2">
+<label class="font-label-md text-on-surface-variant block uppercase">Destination</label>
+<div class="relative">
+<span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-outline" data-icon="directions_bus">directions_bus</span>
+<input class="w-full pl-10 pr-4 py-3 border border-outline-variant rounded bg-white text-on-surface focus:ring-2 focus:ring-secondary/20 focus:border-secondary outline-none transition-all" placeholder="Where to?" type="text"/>
+</div>
+</div>
+<div class="space-y-2">
+<label class="font-label-md text-on-surface-variant block uppercase">Date</label>
+<div class="relative">
+<span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-outline" data-icon="calendar_today">calendar_today</span>
+<input class="w-full pl-10 pr-4 py-3 border border-outline-variant rounded bg-white text-on-surface focus:ring-2 focus:ring-secondary/20 focus:border-secondary outline-none transition-all" type="date" value="2024-11-20"/>
+</div>
+</div>
+<div class="space-y-2">
+<label class="font-label-md text-on-surface-variant block uppercase">Passengers</label>
+<div class="relative">
+<span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-outline" data-icon="person">person</span>
+<select class="w-full pl-10 pr-4 py-3 border border-outline-variant rounded bg-white text-on-surface focus:ring-2 focus:ring-secondary/20 focus:border-secondary outline-none transition-all appearance-none">
+<option>1 Adult</option>
+<option>2 Adults</option>
+<option>3 Adults</option>
+</select>
+</div>
+</div>
+<button class="bg-primary hover:bg-slate-800 text-white font-semibold py-3 px-8 rounded h-[50px] transition-all flex items-center justify-center gap-2">
+<span class="material-symbols-outlined" data-icon="search">search</span>
+                    Search
+                </button>
+</div>
+</div>
+</section>
+<!-- Main Content Layout -->
+<main class="max-w-7xl mx-auto px-8 py-10 flex gap-8">
+<!-- Sidebar Filter (30%) -->
+<aside class="w-1/4 space-y-8">
+<div class="bg-surface-container-lowest border border-outline-variant rounded-lg p-6">
+<h3 class="font-headline-md text-on-surface mb-6">Filters</h3>
+<!-- Price Range -->
+<div class="space-y-4 mb-8">
+<div class="flex justify-between items-center">
+<span class="font-label-md text-on-surface-variant uppercase">Max Price</span>
+<span class="font-body-md font-semibold text-primary">$450</span>
+</div>
+<input class="w-full h-1 bg-surface-container-highest rounded-lg appearance-none cursor-pointer" max="1000" min="50" step="50" type="range"/>
+<div class="flex justify-between text-[10px] text-outline font-bold">
+<span>$50</span>
+<span>$1000</span>
+</div>
+</div>
+<!-- Bus Type -->
+<div class="space-y-4 mb-8">
+<span class="font-label-md text-on-surface-variant uppercase">Bus Type</span>
+<div class="space-y-3">
+<label class="flex items-center gap-3 cursor-pointer group">
+<input checked="" class="w-5 h-5 rounded border-outline-variant text-primary focus:ring-primary/20" type="checkbox"/>
+<span class="font-body-sm text-on-surface group-hover:text-primary transition-colors">AC Sleeper (2+1)</span>
+</label>
+<label class="flex items-center gap-3 cursor-pointer group">
+<input class="w-5 h-5 rounded border-outline-variant text-primary focus:ring-primary/20" type="checkbox"/>
+<span class="font-body-sm text-on-surface group-hover:text-primary transition-colors">AC Seater</span>
+</label>
+<label class="flex items-center gap-3 cursor-pointer group">
+<input class="w-5 h-5 rounded border-outline-variant text-primary focus:ring-primary/20" type="checkbox"/>
+<span class="font-body-sm text-on-surface group-hover:text-primary transition-colors">Non-AC Sleeper</span>
+</label>
+<label class="flex items-center gap-3 cursor-pointer group">
+<input class="w-5 h-5 rounded border-outline-variant text-primary focus:ring-primary/20" type="checkbox"/>
+<span class="font-body-sm text-on-surface group-hover:text-primary transition-colors">Executive Luxury</span>
+</label>
+</div>
+</div>
+<!-- Amenities -->
+<div class="space-y-4">
+<span class="font-label-md text-on-surface-variant uppercase">Amenities</span>
+<div class="grid grid-cols-2 gap-3">
+<button class="flex flex-col items-center justify-center p-3 border border-outline-variant rounded hover:border-primary hover:bg-primary/5 transition-all gap-2">
+<span class="material-symbols-outlined text-outline" data-icon="wifi">wifi</span>
+<span class="text-[10px] font-bold uppercase">Wi-Fi</span>
+</button>
+<button class="flex flex-col items-center justify-center p-3 border border-outline-variant rounded hover:border-primary hover:bg-primary/5 transition-all gap-2">
+<span class="material-symbols-outlined text-outline" data-icon="power">power</span>
+<span class="text-[10px] font-bold uppercase">Charging</span>
+</button>
+</div>
+</div>
+</div>
+<!-- Promotion Card -->
+<div class="relative h-64 rounded-lg overflow-hidden flex items-end p-6 group">
+<div class="absolute inset-0 z-0">
+<img class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110" data-alt="A premium executive coach bus driving on a coastal highway during a golden hour sunset. The bus is sleek with large windows reflecting the warm orange sky. The environment is clean and modern, emphasizing high-end travel and comfort within a corporate professional aesthetic. Lighting is cinematic and soft." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBE3Do8tvZ_kT1DeZXangwhcpRbCXTWzIEJUcaJ_dxkHHPs2VP_CggiTR2PaXijo5jx2pYPjxZrFuQIwVnFD3-o7EaDLINF_GcQmTf0kpo6Qo51UoX565KNKn0UbsoaUsieQLNxXHOH2AYEB6DR9DshdGmu7FXl-F5AQdazxKmkttYcQxttAVJay3uzR7aXNKvyb8XQC-SreLUDIDPOGZ4Ef8SYStulqsoP_JmhSBFyb_LLqBPMMdKNEQS5BJh6nS_Bxz-duE1bqFXR"/>
+<div class="absolute inset-0 bg-gradient-to-t from-primary/90 to-transparent"></div>
+</div>
+<div class="relative z-10 text-white">
+<p class="font-label-md uppercase tracking-widest mb-2 opacity-80">Special Offer</p>
+<h4 class="font-headline-md mb-4 leading-tight">Get 20% off on Business Class trips.</h4>
+<button class="text-[12px] font-bold uppercase underline tracking-wider hover:opacity-80">Claim Now</button>
+</div>
+</div>
+</aside>
+<!-- Results Grid (70%) -->
+<div class="w-3/4 space-y-6">
+<div class="flex justify-between items-center mb-4">
+<span class="font-body-md text-on-surface-variant">Showing 14 available buses</span>
+<div class="flex items-center gap-3">
+<span class="font-label-md text-on-surface-variant uppercase">Sort By:</span>
+<select class="border-none bg-transparent font-body-sm font-semibold text-primary focus:ring-0 cursor-pointer">
+<option>Departure Time</option>
+<option>Price (Low to High)</option>
+<option>User Rating</option>
+</select>
+</div>
+</div>
+<!-- Result Card 1 -->
+<div class="bg-surface-container-lowest border border-outline-variant rounded-lg p-6 flex items-stretch gap-8 hover:shadow-md transition-shadow">
+<div class="flex-grow space-y-6">
+<div class="flex justify-between items-start">
+<div>
+<h3 class="font-headline-md text-primary">BlueLine Express</h3>
+<div class="flex items-center gap-2 mt-1">
+<span class="font-label-md text-on-surface-variant uppercase bg-surface-container-low px-2 py-0.5 rounded">BL-1024</span>
+<div class="flex items-center gap-1 text-secondary">
+<span class="material-symbols-outlined text-sm" data-icon="star" data-weight="fill">star</span>
+<span class="text-xs font-bold">4.8</span>
+</div>
+</div>
+</div>
+<div class="text-right">
+<span class="font-label-md text-on-surface-variant uppercase block mb-1">Price starting from</span>
+<span class="font-headline-md text-secondary">$345.00</span>
+</div>
+</div>
+<div class="flex items-center gap-12 py-4 border-y border-outline-variant/30">
+<div class="flex items-center gap-6 flex-1">
+<div class="text-center">
+<div class="font-headline-md text-primary">08:30</div>
+<div class="font-label-md text-on-surface-variant uppercase">Terminal 1</div>
+</div>
+<div class="flex-grow flex items-center gap-2 px-4 opacity-40">
+<div class="w-2 h-2 rounded-full border border-primary"></div>
+<div class="flex-grow h-px border-t border-dashed border-primary"></div>
+<span class="material-symbols-outlined text-sm" data-icon="directions_bus">directions_bus</span>
+<div class="flex-grow h-px border-t border-dashed border-primary"></div>
+<div class="w-2 h-2 rounded-full bg-primary"></div>
+</div>
+<div class="text-center">
+<div class="font-headline-md text-primary">14:15</div>
+<div class="font-label-md text-on-surface-variant uppercase">Central Plaza</div>
+</div>
+</div>
+<div class="w-32 text-center border-l border-outline-variant/30 pl-8">
+<div class="font-body-sm font-semibold text-primary">5h 45m</div>
+<div class="font-label-md text-on-surface-variant uppercase">Total Duration</div>
+</div>
+</div>
+<div class="flex justify-between items-center">
+<div class="flex gap-4">
+<div class="flex items-center gap-2 text-on-surface-variant">
+<span class="material-symbols-outlined text-lg" data-icon="chair">chair</span>
+<span class="font-body-sm">AC Sleeper 2+1</span>
+</div>
+<div class="flex items-center gap-2 text-on-surface-variant">
+<span class="material-symbols-outlined text-lg" data-icon="event_seat">event_seat</span>
+<span class="font-body-sm text-error font-semibold">12 Seats left</span>
+</div>
+</div>
+<button class="bg-primary hover:bg-slate-800 text-white font-bold uppercase tracking-wider py-3 px-8 rounded transition-all">Book Now</button>
+</div>
+</div>
+</div>
+<!-- Result Card 2 -->
+<div class="bg-surface-container-lowest border border-outline-variant rounded-lg p-6 flex items-stretch gap-8 hover:shadow-md transition-shadow">
+<div class="flex-grow space-y-6">
+<div class="flex justify-between items-start">
+<div>
+<h3 class="font-headline-md text-primary">Titan Transits</h3>
+<div class="flex items-center gap-2 mt-1">
+<span class="font-label-md text-on-surface-variant uppercase bg-surface-container-low px-2 py-0.5 rounded">TT-8890</span>
+<div class="flex items-center gap-1 text-secondary">
+<span class="material-symbols-outlined text-sm" data-icon="star" data-weight="fill">star</span>
+<span class="text-xs font-bold">4.5</span>
+</div>
+</div>
+</div>
+<div class="text-right">
+<span class="font-label-md text-on-surface-variant uppercase block mb-1">Price starting from</span>
+<span class="font-headline-md text-secondary">$280.00</span>
+</div>
+</div>
+<div class="flex items-center gap-12 py-4 border-y border-outline-variant/30">
+<div class="flex items-center gap-6 flex-1">
+<div class="text-center">
+<div class="font-headline-md text-primary">11:00</div>
+<div class="font-label-md text-on-surface-variant uppercase">Terminal 1</div>
+</div>
+<div class="flex-grow flex items-center gap-2 px-4 opacity-40">
+<div class="w-2 h-2 rounded-full border border-primary"></div>
+<div class="flex-grow h-px border-t border-dashed border-primary"></div>
+<span class="material-symbols-outlined text-sm" data-icon="directions_bus">directions_bus</span>
+<div class="flex-grow h-px border-t border-dashed border-primary"></div>
+<div class="w-2 h-2 rounded-full bg-primary"></div>
+</div>
+<div class="text-center">
+<div class="font-headline-md text-primary">17:30</div>
+<div class="font-label-md text-on-surface-variant uppercase">Central Plaza</div>
+</div>
+</div>
+<div class="w-32 text-center border-l border-outline-variant/30 pl-8">
+<div class="font-body-sm font-semibold text-primary">6h 30m</div>
+<div class="font-label-md text-on-surface-variant uppercase">Total Duration</div>
+</div>
+</div>
+<div class="flex justify-between items-center">
+<div class="flex gap-4">
+<div class="flex items-center gap-2 text-on-surface-variant">
+<span class="material-symbols-outlined text-lg" data-icon="airline_seat_recline_extra">airline_seat_recline_extra</span>
+<span class="font-body-sm">Semi-Sleeper AC</span>
+</div>
+<div class="flex items-center gap-2 text-on-surface-variant">
+<span class="material-symbols-outlined text-lg" data-icon="event_seat">event_seat</span>
+<span class="font-body-sm text-secondary font-semibold">24 Seats left</span>
+</div>
+</div>
+<button class="bg-primary hover:bg-slate-800 text-white font-bold uppercase tracking-wider py-3 px-8 rounded transition-all">Book Now</button>
+</div>
+</div>
+</div>
+<!-- Result Card 3 (Premium/Sponsored) -->
+<div class="bg-surface-container-low border-2 border-secondary/20 rounded-lg p-6 flex items-stretch gap-8 relative overflow-hidden">
+<div class="absolute top-0 right-0 bg-secondary text-white text-[10px] font-bold uppercase px-4 py-1 rounded-bl tracking-widest">Premium Choice</div>
+<div class="flex-grow space-y-6">
+<div class="flex justify-between items-start">
+<div>
+<h3 class="font-headline-md text-primary">Royal Executive</h3>
+<div class="flex items-center gap-2 mt-1">
+<span class="font-label-md text-on-surface-variant uppercase bg-surface-container-low px-2 py-0.5 rounded">REX-001</span>
+<div class="flex items-center gap-1 text-secondary">
+<span class="material-symbols-outlined text-sm" data-icon="verified" data-weight="fill">verified</span>
+<span class="text-xs font-bold uppercase">Business Plus</span>
+</div>
+</div>
+</div>
+<div class="text-right">
+<span class="font-label-md text-on-surface-variant uppercase block mb-1">Price starting from</span>
+<span class="font-headline-md text-secondary">$495.00</span>
+</div>
+</div>
+<div class="flex items-center gap-12 py-4 border-y border-outline-variant/30">
+<div class="flex items-center gap-6 flex-1">
+<div class="text-center">
+<div class="font-headline-md text-primary">19:00</div>
+<div class="font-label-md text-on-surface-variant uppercase">Terminal 1</div>
+</div>
+<div class="flex-grow flex items-center gap-2 px-4 opacity-40">
+<div class="w-2 h-2 rounded-full border border-primary"></div>
+<div class="flex-grow h-px border-t border-dashed border-primary"></div>
+<span class="material-symbols-outlined text-sm" data-icon="stars">stars</span>
+<div class="flex-grow h-px border-t border-dashed border-primary"></div>
+<div class="w-2 h-2 rounded-full bg-primary"></div>
+</div>
+<div class="text-center">
+<div class="font-headline-md text-primary">01:00</div>
+<div class="font-label-md text-on-surface-variant uppercase">Central Plaza</div>
+</div>
+</div>
+<div class="w-32 text-center border-l border-outline-variant/30 pl-8">
+<div class="font-body-sm font-semibold text-primary">6h 00m</div>
+<div class="font-label-md text-on-surface-variant uppercase">Total Duration</div>
+</div>
+</div>
+<div class="flex justify-between items-center">
+<div class="flex gap-4">
+<div class="flex items-center gap-2 text-on-surface-variant">
+<span class="material-symbols-outlined text-lg" data-icon="bed">bed</span>
+<span class="font-body-sm">Ultra Sleeper (1+1)</span>
+</div>
+<div class="flex items-center gap-2 text-on-surface-variant">
+<span class="material-symbols-outlined text-lg" data-icon="wine_bar">wine_bar</span>
+<span class="font-body-sm">Refreshments Included</span>
+</div>
+</div>
+<button class="bg-primary hover:bg-slate-800 text-white font-bold uppercase tracking-wider py-3 px-8 rounded transition-all">Book Now</button>
+</div>
+</div>
+</div>
+</div>
+</main>
+<!-- Footer -->
+<footer class="bg-white dark:bg-slate-950 border-t border-slate-200 dark:border-slate-800 mt-20">
+<div class="flex flex-col md:flex-row justify-between items-center py-12 px-8 max-w-7xl mx-auto w-full font-['Inter'] text-xs uppercase tracking-wider text-slate-600 dark:text-slate-400">
+<div class="mb-4 md:mb-0">
+<span class="font-bold text-slate-900 dark:text-white">LetsGo Travel.</span> Professional Transport Solutions.
+            </div>
+<div class="flex gap-8 mb-4 md:mb-0">
+<a class="hover:text-slate-800 dark:hover:text-slate-200 transition-colors" href="#">Privacy Policy</a>
+<a class="hover:text-slate-800 dark:hover:text-slate-200 transition-colors" href="#">Terms of Service</a>
+<a class="hover:text-slate-800 dark:hover:text-slate-200 transition-colors" href="#">Carrier Partners</a>
+<a class="hover:text-slate-800 dark:hover:text-slate-200 transition-colors" href="#">Help Center</a>
+</div>
+<div class="text-slate-500">
+                © 2024 LetsGo Travel.
+            </div>
+</div>
+</footer>
+</body></html>

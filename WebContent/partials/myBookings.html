@@ -1,0 +1,56 @@
+<!-- My Bookings Page -->
+<div ng-init="viewBookings()">
+<main class="max-w-5xl mx-auto px-4 md:px-6 py-12">
+    <div class="flex items-center justify-between mb-8">
+        <h1 class="text-2xl font-bold text-primary">My Bookings</h1>
+    </div>
+
+    <p class="text-slate-500 mb-4" ng-show="message">{{message}}</p>
+
+    <div class="space-y-4">
+        <!-- Booking Card -->
+        <div ng-repeat="booking in bookings" class="bg-white border border-slate-200 rounded-xl p-6 hover:shadow-md transition-shadow">
+            <div class="flex flex-col md:flex-row justify-between items-start md:items-center gap-4">
+                <div class="flex items-center gap-4">
+                    <div class="w-12 h-12 rounded-lg flex items-center justify-center"
+                        ng-class="{
+                            'bg-blue-50 text-blue-600': booking.bookingType=='Flight',
+                            'bg-emerald-50 text-emerald-600': booking.bookingType=='Train',
+                            'bg-orange-50 text-orange-600': booking.bookingType=='Bus',
+                            'bg-purple-50 text-purple-600': booking.bookingType=='Cab',
+                            'bg-violet-50 text-violet-600': booking.bookingType=='Hotel'
+                        }">
+                        <span class="material-symbols-outlined text-2xl"
+                            ng-switch="booking.bookingType">
+                            <span ng-switch-when="Flight">flight</span>
+                            <span ng-switch-when="Train">train</span>
+                            <span ng-switch-when="Bus">directions_bus</span>
+                            <span ng-switch-when="Cab">local_taxi</span>
+                            <span ng-switch-when="Hotel">hotel</span>
+                        </span>
+                    </div>
+                    <div>
+                        <h3 class="font-bold text-primary">{{booking.entityName}}</h3>
+                        <p class="text-sm text-slate-500">{{booking.bookingType}} | {{booking.journeyDate || booking.checkInDate}}</p>
+                        <p class="text-xs text-slate-400">Booking ID: {{booking.bookingId}}</p>
+                    </div>
+                </div>
+                <div class="flex items-center gap-6">
+                    <div class="text-right">
+                        <span class="text-xs text-slate-500 block">{{booking.source}} → {{booking.destination}}</span>
+                        <span class="text-lg font-bold text-primary">${{booking.totalFare}}</span>
+                    </div>
+                    <span class="px-3 py-1 bg-green-50 text-green-700 text-xs font-bold rounded-full uppercase">Confirmed</span>
+                </div>
+            </div>
+        </div>
+
+        <div ng-show="!bookings || bookings.length == 0" class="text-center py-20">
+            <span class="material-symbols-outlined text-6xl text-slate-300">confirmation_number</span>
+            <p class="text-slate-500 mt-4 text-lg">No bookings yet</p>
+            <p class="text-slate-400 text-sm">Start exploring and book your first trip!</p>
+            <a href="#/" class="inline-block mt-6 bg-primary text-white px-8 py-3 rounded-lg font-semibold hover:bg-slate-800 transition-colors">Explore Travel Options</a>
+        </div>
+    </div>
+</main>
+</div>

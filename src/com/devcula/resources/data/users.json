@@ -1,0 +1,24 @@
+[
+  {
+    "emailId": "demo@letsgo.com",
+    "firstName": "Demo",
+    "lastName": "User",
+    "contactNo": 9876543210,
+    "dateOfBirth": 632361600000,
+    "gender": "Male",
+    "password": "d3ad9315b7be5dd53b31a273b3b3aba5defe700808305aa16a3062b76658a791",
+    "question": "What is your pet name?",
+    "answer": "fluffy"
+  },
+  {
+    "emailId": "alice@letsgo.com",
+    "firstName": "Alice",
+    "lastName": "Smith",
+    "contactNo": 9123456780,
+    "dateOfBirth": 536457600000,
+    "gender": "Female",
+    "password": "d3ad9315b7be5dd53b31a273b3b3aba5defe700808305aa16a3062b76658a791",
+    "question": "What city were you born in?",
+    "answer": "Mumbai"
+  }
+]

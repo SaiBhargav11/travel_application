@@ -1,0 +1,420 @@
+<!DOCTYPE html>
+
+<html lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                    "surface-bright": "#f7f9fb",
+                    "surface": "#f7f9fb",
+                    "on-error": "#ffffff",
+                    "outline-variant": "#c5c6cd",
+                    "on-tertiary": "#ffffff",
+                    "surface-dim": "#d8dadc",
+                    "tertiary-container": "#334153",
+                    "background": "#f7f9fb",
+                    "on-secondary-fixed-variant": "#004883",
+                    "primary-container": "#334155",
+                    "primary": "#1d2b3e",
+                    "on-surface": "#191c1e",
+                    "error": "#ba1a1a",
+                    "secondary-container": "#64a8fe",
+                    "on-secondary-fixed": "#001c39",
+                    "secondary-fixed-dim": "#a4c9ff",
+                    "error-container": "#ffdad6",
+                    "on-tertiary-fixed-variant": "#39485a",
+                    "on-primary-container": "#9eadc5",
+                    "inverse-primary": "#b9c7e0",
+                    "on-secondary-container": "#003c70",
+                    "on-primary-fixed": "#0d1c2f",
+                    "on-primary": "#ffffff",
+                    "surface-container": "#eceef0",
+                    "secondary": "#0060ac",
+                    "on-surface-variant": "#44474c",
+                    "surface-container-low": "#f2f4f6",
+                    "surface-container-high": "#e6e8ea",
+                    "on-tertiary-container": "#9eadc2",
+                    "tertiary-fixed-dim": "#b9c8de",
+                    "tertiary-fixed": "#d4e4fa",
+                    "tertiary": "#1c2b3c",
+                    "on-error-container": "#93000a",
+                    "primary-fixed-dim": "#b9c7e0",
+                    "surface-container-highest": "#e0e3e5",
+                    "on-tertiary-fixed": "#0d1c2d",
+                    "surface-variant": "#e0e3e5",
+                    "primary-fixed": "#d5e3fd",
+                    "on-background": "#191c1e",
+                    "inverse-on-surface": "#eff1f3",
+                    "inverse-surface": "#2d3133",
+                    "surface-container-lowest": "#ffffff",
+                    "surface-tint": "#515f74",
+                    "on-secondary": "#ffffff",
+                    "outline": "#75777d",
+                    "secondary-fixed": "#d4e3ff",
+                    "on-primary-fixed-variant": "#3a485c"
+            },
+            "borderRadius": {
+                    "DEFAULT": "0.125rem",
+                    "lg": "0.25rem",
+                    "xl": "0.5rem",
+                    "full": "0.75rem"
+            },
+            "spacing": {
+                    "sm": "8px",
+                    "lg": "24px",
+                    "unit": "4px",
+                    "container-max": "1280px",
+                    "xl": "40px",
+                    "gutter": "24px",
+                    "xs": "4px",
+                    "md": "16px"
+            },
+            "fontFamily": {
+                    "label-md": ["Inter"],
+                    "headline-md": ["Inter"],
+                    "display-lg": ["Inter"],
+                    "body-md": ["Inter"],
+                    "headline-lg": ["Inter"],
+                    "body-sm": ["Inter"],
+                    "body-lg": ["Inter"]
+            },
+            "fontSize": {
+                    "label-md": ["12px", {"lineHeight": "1.2", "letterSpacing": "0.05em", "fontWeight": "600"}],
+                    "headline-md": ["24px", {"lineHeight": "1.3", "fontWeight": "600"}],
+                    "display-lg": ["48px", {"lineHeight": "1.1", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                    "body-md": ["16px", {"lineHeight": "1.6", "fontWeight": "400"}],
+                    "headline-lg": ["32px", {"lineHeight": "1.2", "letterSpacing": "-0.01em", "fontWeight": "600"}],
+                    "body-sm": ["14px", {"lineHeight": "1.5", "fontWeight": "400"}],
+                    "body-lg": ["18px", {"lineHeight": "1.6", "fontWeight": "400"}]
+            }
+          },
+        },
+      }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        body { font-family: 'Inter', sans-serif; }
+    </style>
+</head>
+<body class="bg-surface-bright text-on-surface min-h-screen flex flex-col">
+<!-- TopAppBar -->
+<header class="w-full top-0 sticky border-b border-slate-200 bg-white z-50">
+<div class="flex justify-between items-center px-8 h-16 max-w-7xl mx-auto">
+<div class="text-xl font-bold text-slate-900">LetsGo Travel</div>
+<nav class="hidden md:flex items-center gap-8 h-full">
+<a class="font-sans text-sm font-medium text-blue-600 border-b-2 border-blue-600 h-full flex items-center mt-2" href="#">Hotels</a>
+<a class="font-sans text-sm font-medium text-slate-600 hover:text-slate-900 transition-colors h-full flex items-center mt-2" href="#">Flights</a>
+<a class="font-sans text-sm font-medium text-slate-600 hover:text-slate-900 transition-colors h-full flex items-center mt-2" href="#">Trips</a>
+<a class="font-sans text-sm font-medium text-slate-600 hover:text-slate-900 transition-colors h-full flex items-center mt-2" href="#">Support</a>
+</nav>
+<div class="flex items-center gap-4">
+<button class="font-sans text-sm font-medium text-slate-800 hover:opacity-80 transition-opacity">Sign In</button>
+<button class="bg-primary text-white px-4 py-2 rounded-lg font-sans text-sm font-medium hover:opacity-90 transition-opacity">Register</button>
+</div>
+</div>
+</header>
+<main class="flex-grow">
+<!-- Search Hero Section -->
+<section class="bg-white border-b border-slate-200 py-10">
+<div class="max-w-7xl mx-auto px-8">
+<h1 class="font-headline-lg text-headline-lg text-primary mb-8">Professional Accommodations for Every Journey</h1>
+<!-- Search Form Card -->
+<div class="bg-white border border-slate-200 rounded-xl p-6 shadow-sm">
+<div class="grid grid-cols-1 md:grid-cols-5 gap-4">
+<div class="space-y-1">
+<label class="text-label-md font-label-md text-on-surface-variant uppercase">Location</label>
+<div class="relative flex items-center">
+<span class="material-symbols-outlined absolute left-3 text-slate-400">location_on</span>
+<input class="w-full pl-10 pr-4 py-3 border border-slate-200 rounded text-body-sm font-body-sm focus:outline-none focus:border-secondary focus:ring-1 focus:ring-secondary/20" type="text" value="London, United Kingdom"/>
+</div>
+</div>
+<div class="space-y-1">
+<label class="text-label-md font-label-md text-on-surface-variant uppercase">Check-In</label>
+<div class="relative flex items-center">
+<span class="material-symbols-outlined absolute left-3 text-slate-400">calendar_month</span>
+<input class="w-full pl-10 pr-4 py-3 border border-slate-200 rounded text-body-sm font-body-sm focus:outline-none focus:border-secondary" type="text" value="Oct 24, 2024"/>
+</div>
+</div>
+<div class="space-y-1">
+<label class="text-label-md font-label-md text-on-surface-variant uppercase">Check-Out</label>
+<div class="relative flex items-center">
+<span class="material-symbols-outlined absolute left-3 text-slate-400">calendar_month</span>
+<input class="w-full pl-10 pr-4 py-3 border border-slate-200 rounded text-body-sm font-body-sm focus:outline-none focus:border-secondary" type="text" value="Oct 28, 2024"/>
+</div>
+</div>
+<div class="space-y-1">
+<label class="text-label-md font-label-md text-on-surface-variant uppercase">Guests</label>
+<div class="relative flex items-center">
+<span class="material-symbols-outlined absolute left-3 text-slate-400">person</span>
+<input class="w-full pl-10 pr-4 py-3 border border-slate-200 rounded text-body-sm font-body-sm focus:outline-none focus:border-secondary" type="text" value="1 Adult, 1 Room"/>
+</div>
+</div>
+<div class="flex items-end">
+<button class="w-full bg-primary text-white py-3 rounded font-label-md uppercase tracking-wider hover:bg-slate-800 transition-colors flex items-center justify-center gap-2">
+<span class="material-symbols-outlined text-sm">search</span>
+                                Search
+                            </button>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- Content Area -->
+<div class="max-w-7xl mx-auto px-8 py-12 flex gap-8">
+<!-- Sidebar Filters -->
+<aside class="w-64 flex-shrink-0 space-y-8">
+<div>
+<h3 class="text-label-md font-label-md text-on-surface mb-4 uppercase tracking-widest border-b border-slate-200 pb-2">Filter Results</h3>
+<!-- Max Price Slider -->
+<div class="space-y-4 mb-8">
+<div class="flex justify-between items-center">
+<span class="text-body-sm font-body-sm font-medium text-slate-700">Max Price</span>
+<span class="text-body-sm font-body-sm text-secondary font-bold">£500+</span>
+</div>
+<input class="w-full h-1.5 bg-slate-200 rounded-lg appearance-none cursor-pointer accent-primary" max="1000" min="50" type="range" value="500"/>
+<div class="flex justify-between text-[10px] text-slate-400 font-bold uppercase">
+<span>£50</span>
+<span>£1000</span>
+</div>
+</div>
+<!-- Star Rating -->
+<div class="space-y-3">
+<span class="text-body-sm font-body-sm font-medium text-slate-700 block">Star Rating</span>
+<div class="space-y-2">
+<label class="flex items-center gap-3 cursor-pointer group">
+<input checked="" class="w-4 h-4 rounded border-slate-300 text-primary focus:ring-primary" type="checkbox"/>
+<span class="text-body-sm font-body-sm text-slate-600 group-hover:text-primary">5 Stars</span>
+</label>
+<label class="flex items-center gap-3 cursor-pointer group">
+<input checked="" class="w-4 h-4 rounded border-slate-300 text-primary focus:ring-primary" type="checkbox"/>
+<span class="text-body-sm font-body-sm text-slate-600 group-hover:text-primary">4 Stars</span>
+</label>
+<label class="flex items-center gap-3 cursor-pointer group">
+<input class="w-4 h-4 rounded border-slate-300 text-primary focus:ring-primary" type="checkbox"/>
+<span class="text-body-sm font-body-sm text-slate-600 group-hover:text-primary">3 Stars</span>
+</label>
+<label class="flex items-center gap-3 cursor-pointer group">
+<input class="w-4 h-4 rounded border-slate-300 text-primary focus:ring-primary" type="checkbox"/>
+<span class="text-body-sm font-body-sm text-slate-600 group-hover:text-primary">2 Stars</span>
+</label>
+</div>
+</div>
+<!-- Property Type -->
+<div class="mt-8 space-y-3">
+<span class="text-body-sm font-body-sm font-medium text-slate-700 block">Property Type</span>
+<div class="space-y-2">
+<label class="flex items-center gap-3 cursor-pointer group">
+<input checked="" class="w-4 h-4 rounded border-slate-300 text-primary focus:ring-primary" type="checkbox"/>
+<span class="text-body-sm font-body-sm text-slate-600 group-hover:text-primary">Boutique Hotel</span>
+</label>
+<label class="flex items-center gap-3 cursor-pointer group">
+<input class="w-4 h-4 rounded border-slate-300 text-primary focus:ring-primary" type="checkbox"/>
+<span class="text-body-sm font-body-sm text-slate-600 group-hover:text-primary">Business Center</span>
+</label>
+<label class="flex items-center gap-3 cursor-pointer group">
+<input class="w-4 h-4 rounded border-slate-300 text-primary focus:ring-primary" type="checkbox"/>
+<span class="text-body-sm font-body-sm text-slate-600 group-hover:text-primary">Luxury Suites</span>
+</label>
+</div>
+</div>
+</div>
+<!-- Ad/Map Teaser -->
+<div class="bg-white border border-slate-200 rounded p-1">
+<img class="w-full h-32 object-cover rounded-sm grayscale hover:grayscale-0 transition-all duration-500 cursor-pointer" data-alt="A clean, minimalist map interface showing London city center with premium blue destination markers. The map aesthetic is low-contrast and professional, matching a corporate travel brand. Soft lighting and a neutral grey and blue color palette define the view, highlighting key transit links and executive districts." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCc3VpLQvjdZSRgXxBIrDQ2DYdIsNl9lq5It0jsOs3MZlaM2ouGzaTZxYetPGmGP_lXpMZ2-ZdLE0zo1F7kUh-BoTKHtxbrhumzOKMD_3IwTh5WzEvwOcoWn96z4rrrNza6EB-2MSLg_Sp-tn5yFA7XGAzsYrzKBxCVRmQ_cuicAeogolEGgCiGlXTPqm7Y53aMLvzK8jjxpNG7ZChnYD_-yOHpfDsbceq7OIjDlJv23v8E_DbElW5PQIdCl_e5ImtVp-YR68yz_3p9"/>
+<div class="p-3">
+<p class="text-label-md font-label-md text-primary">Map View</p>
+<p class="text-[10px] text-slate-500 uppercase">128 Properties nearby</p>
+</div>
+</div>
+</aside>
+<!-- Results Grid -->
+<section class="flex-grow">
+<div class="flex justify-between items-center mb-6">
+<p class="text-body-sm font-body-sm text-slate-500"><span class="font-bold text-slate-900">42 properties</span> found in London</p>
+<div class="flex items-center gap-2">
+<span class="text-body-sm font-body-sm text-slate-500">Sort by:</span>
+<select class="border-none bg-transparent text-body-sm font-body-sm font-medium text-primary focus:ring-0 cursor-pointer">
+<option>Recommended</option>
+<option>Price (Low to High)</option>
+<option>Star Rating</option>
+</select>
+</div>
+</div>
+<div class="grid grid-cols-1 gap-6">
+<!-- Hotel Card 1 -->
+<div class="bg-white border border-slate-200 rounded-xl overflow-hidden flex hover:border-slate-300 transition-all group">
+<div class="w-72 flex-shrink-0 relative overflow-hidden">
+<img class="h-full w-full object-cover group-hover:scale-105 transition-transform duration-700" data-alt="The elegant exterior of a contemporary luxury hotel in London during the blue hour. Large glass windows reveal a warmly lit, sophisticated lobby. The architecture is sleek with stone and metal accents, embodying quiet confidence and executive elegance in a professional urban setting. The lighting is soft, accentuating the clean lines of the building." src="https://lh3.googleusercontent.com/aida-public/AB6AXuAoLFuwMh2_zYk6LkJ5Z_SBdHPtRG6fajHBbALjMnCUzLLPpHXvq4g6dM-JTZpHFf12Jduv0WYLVOpDSgsz5v120-tiBbCwdcr50TD7q8JPnBKRrlra4CWmIL6N2_AJSkiyY6H2RmcuiP8NE8JfCjJoOuNgY14_dpbzg6ULHiHULu6uSxOuj93TO4gYNI6exyKO5m5d8XaK44PdML_bkFF9gm_sR2HRc86ayBQ4-OSEo3CvRZtlxYiZvI1SFVn3eXAmTXrCXjQYnxHg"/>
+<div class="absolute top-4 left-4 bg-white/90 backdrop-blur-sm px-2 py-1 rounded text-[10px] font-bold uppercase text-primary border border-slate-100">Recommended</div>
+</div>
+<div class="flex-grow p-6 flex flex-col justify-between">
+<div>
+<div class="flex justify-between items-start">
+<div>
+<h2 class="font-headline-md text-headline-md text-primary mb-1">The Kensington Executive</h2>
+<div class="flex items-center gap-1 text-secondary mb-2">
+<span class="material-symbols-outlined text-sm" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="material-symbols-outlined text-sm" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="material-symbols-outlined text-sm" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="material-symbols-outlined text-sm" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="material-symbols-outlined text-sm" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="text-body-sm font-body-sm text-slate-500 ml-2">(482 Reviews)</span>
+</div>
+</div>
+<div class="text-right">
+<span class="text-body-sm font-body-sm text-slate-500 block uppercase tracking-tighter">Per Night</span>
+<span class="font-headline-md text-headline-md text-primary">£285</span>
+</div>
+</div>
+<div class="flex items-center gap-2 text-body-sm font-body-sm text-slate-600 mb-4">
+<span class="material-symbols-outlined text-lg">location_on</span>
+                                    Kensington, London (0.4 miles from tube)
+                                </div>
+<div class="flex flex-wrap gap-2">
+<span class="px-2 py-1 bg-surface-container rounded text-[10px] font-medium text-slate-700 flex items-center gap-1">
+<span class="material-symbols-outlined text-xs">wifi</span> High-speed WiFi
+                                    </span>
+<span class="px-2 py-1 bg-surface-container rounded text-[10px] font-medium text-slate-700 flex items-center gap-1">
+<span class="material-symbols-outlined text-xs">business_center</span> Business Center
+                                    </span>
+<span class="px-2 py-1 bg-surface-container rounded text-[10px] font-medium text-slate-700 flex items-center gap-1">
+<span class="material-symbols-outlined text-xs">fitness_center</span> 24/7 Gym
+                                    </span>
+</div>
+</div>
+<div class="flex justify-end items-center gap-4 border-t border-slate-100 pt-6 mt-4">
+<button class="text-body-sm font-body-sm font-medium text-secondary hover:underline">View Details</button>
+<button class="bg-primary text-white px-8 py-2 rounded font-label-md uppercase tracking-wider hover:bg-slate-800 transition-colors">Book Now</button>
+</div>
+</div>
+</div>
+<!-- Hotel Card 2 -->
+<div class="bg-white border border-slate-200 rounded-xl overflow-hidden flex hover:border-slate-300 transition-all group">
+<div class="w-72 flex-shrink-0 relative overflow-hidden">
+<img class="h-full w-full object-cover group-hover:scale-105 transition-transform duration-700" data-alt="A serene, high-end hotel room interior with a minimalist design. The room features crisp white linens, dark wood furniture, and large windows offering a panoramic view of the London skyline at dusk. The mood is peaceful and professional, emphasizing comfort and high-quality finishes for the modern business traveler." src="https://lh3.googleusercontent.com/aida-public/AB6AXuC09nFSMf4leLB-nh7uM-OczxigLwQqh1gLYNRp9XG1eCJlCl5W2Y4Z7UOlqV_NFWSeAWoFaTy95gjUWVnh2Z9uZNx8Ewm1sjUpFEKSQCiZfOfJndOuOIzUEpj9ai0sHwKl9pF-I_9rpbeQDOJV-Z8JYJxnABWOfuxs6F2CD09WRDHpYYe2XgLPf_mw5ovyc-NfWcqTOsHCG6hHfy8q_nbS7e9jdhSWYixy_jHiGua_xJsriOblXcBcHreHHB3HqcGlhC58BLsj6rbm"/>
+</div>
+<div class="flex-grow p-6 flex flex-col justify-between">
+<div>
+<div class="flex justify-between items-start">
+<div>
+<h2 class="font-headline-md text-headline-md text-primary mb-1">Park Lane Modernist</h2>
+<div class="flex items-center gap-1 text-secondary mb-2">
+<span class="material-symbols-outlined text-sm" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="material-symbols-outlined text-sm" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="material-symbols-outlined text-sm" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="material-symbols-outlined text-sm" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="material-symbols-outlined text-sm">star</span>
+<span class="text-body-sm font-body-sm text-slate-500 ml-2">(315 Reviews)</span>
+</div>
+</div>
+<div class="text-right">
+<span class="text-body-sm font-body-sm text-slate-500 block uppercase tracking-tighter">Per Night</span>
+<span class="font-headline-md text-headline-md text-primary">£210</span>
+</div>
+</div>
+<div class="flex items-center gap-2 text-body-sm font-body-sm text-slate-600 mb-4">
+<span class="material-symbols-outlined text-lg">location_on</span>
+                                    Mayfair, London (0.1 miles from Park)
+                                </div>
+<div class="flex flex-wrap gap-2">
+<span class="px-2 py-1 bg-surface-container rounded text-[10px] font-medium text-slate-700 flex items-center gap-1">
+<span class="material-symbols-outlined text-xs">breakfast_dining</span> Breakfast Included
+                                    </span>
+<span class="px-2 py-1 bg-surface-container rounded text-[10px] font-medium text-slate-700 flex items-center gap-1">
+<span class="material-symbols-outlined text-xs">local_parking</span> On-site Parking
+                                    </span>
+</div>
+</div>
+<div class="flex justify-end items-center gap-4 border-t border-slate-100 pt-6 mt-4">
+<button class="text-body-sm font-body-sm font-medium text-secondary hover:underline">View Details</button>
+<button class="bg-primary text-white px-8 py-2 rounded font-label-md uppercase tracking-wider hover:bg-slate-800 transition-colors">Book Now</button>
+</div>
+</div>
+</div>
+<!-- Hotel Card 3 -->
+<div class="bg-white border border-slate-200 rounded-xl overflow-hidden flex hover:border-slate-300 transition-all group">
+<div class="w-72 flex-shrink-0 relative overflow-hidden">
+<img class="h-full w-full object-cover group-hover:scale-105 transition-transform duration-700" data-alt="A modern rooftop infinity pool of a luxury corporate hotel overlooking the London City financial district. The water reflects the steel and glass skyscrapers under a clear blue sky. The setting is exclusive and sophisticated, utilizing a cool color palette of blues and greys. The atmosphere is quiet, high-end, and perfectly aligned with a professional travel identity." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDSzcBWGBzg4X2fFtxDGILc8sI1Ds503wgbh2ocWUYGFpZJgELjqTVKvtZx1BIuYV1N5-c3niuwE2_4Mx7vqQM1f3AMju0cAnp-ZEgzBG2DRy7jy4ws9R3nq4b9tYZ3GDPz2c-mwbf_Oa9J_bD44zZejRtH1D-22FAHjdQDQq6I9MNcgoBT1aJqMo6codF0NKlkt7Kp2-mAPcKt8VH2NcG60jNC4pN3ib8o2YibVe6DN7pNsfDpFiNFFmeNdlLKwS6ak6xO_ZnR1xKG"/>
+</div>
+<div class="flex-grow p-6 flex flex-col justify-between">
+<div>
+<div class="flex justify-between items-start">
+<div>
+<h2 class="font-headline-md text-headline-md text-primary mb-1">The Financial Hub Suites</h2>
+<div class="flex items-center gap-1 text-secondary mb-2">
+<span class="material-symbols-outlined text-sm" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="material-symbols-outlined text-sm" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="material-symbols-outlined text-sm" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="material-symbols-outlined text-sm" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="material-symbols-outlined text-sm" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="text-body-sm font-body-sm text-slate-500 ml-2">(925 Reviews)</span>
+</div>
+</div>
+<div class="text-right">
+<span class="text-body-sm font-body-sm text-slate-500 block uppercase tracking-tighter">Per Night</span>
+<span class="font-headline-md text-headline-md text-primary">£415</span>
+</div>
+</div>
+<div class="flex items-center gap-2 text-body-sm font-body-sm text-slate-600 mb-4">
+<span class="material-symbols-outlined text-lg">location_on</span>
+                                    City of London, London
+                                </div>
+<div class="flex flex-wrap gap-2">
+<span class="px-2 py-1 bg-secondary/10 rounded text-[10px] font-bold text-secondary flex items-center gap-1">
+<span class="material-symbols-outlined text-xs">verified</span> Top Corporate Choice
+                                    </span>
+<span class="px-2 py-1 bg-surface-container rounded text-[10px] font-medium text-slate-700 flex items-center gap-1">
+<span class="material-symbols-outlined text-xs">pool</span> Rooftop Pool
+                                    </span>
+</div>
+</div>
+<div class="flex justify-end items-center gap-4 border-t border-slate-100 pt-6 mt-4">
+<button class="text-body-sm font-body-sm font-medium text-secondary hover:underline">View Details</button>
+<button class="bg-primary text-white px-8 py-2 rounded font-label-md uppercase tracking-wider hover:bg-slate-800 transition-colors">Book Now</button>
+</div>
+</div>
+</div>
+</div>
+<!-- Pagination -->
+<div class="mt-12 flex justify-center items-center gap-2">
+<button class="w-10 h-10 flex items-center justify-center rounded border border-slate-200 text-slate-400 hover:text-primary transition-colors">
+<span class="material-symbols-outlined">chevron_left</span>
+</button>
+<button class="w-10 h-10 flex items-center justify-center rounded border border-primary bg-primary text-white font-label-md">1</button>
+<button class="w-10 h-10 flex items-center justify-center rounded border border-slate-200 text-slate-600 font-label-md hover:border-slate-300">2</button>
+<button class="w-10 h-10 flex items-center justify-center rounded border border-slate-200 text-slate-600 font-label-md hover:border-slate-300">3</button>
+<span class="mx-2 text-slate-400">...</span>
+<button class="w-10 h-10 flex items-center justify-center rounded border border-slate-200 text-slate-600 font-label-md hover:border-slate-300">12</button>
+<button class="w-10 h-10 flex items-center justify-center rounded border border-slate-200 text-slate-400 hover:text-primary transition-colors">
+<span class="material-symbols-outlined">chevron_right</span>
+</button>
+</div>
+</section>
+</div>
+</main>
+<!-- Footer -->
+<footer class="w-full border-t border-slate-200 bg-slate-50 mt-auto">
+<div class="flex flex-col md:flex-row justify-between items-center px-8 py-12 max-w-7xl mx-auto gap-4">
+<div class="flex flex-col gap-2">
+<div class="text-lg font-bold text-slate-800">LetsGo Travel</div>
+<p class="font-sans text-xs text-slate-600">© 2024 LetsGo Travel. Professional Travel Management.</p>
+</div>
+<nav class="flex gap-8">
+<a class="font-sans text-xs text-slate-500 hover:underline hover:text-slate-900 transition-colors" href="#">Privacy Policy</a>
+<a class="font-sans text-xs text-slate-500 hover:underline hover:text-slate-900 transition-colors" href="#">Terms of Service</a>
+<a class="font-sans text-xs text-slate-500 hover:underline hover:text-slate-900 transition-colors" href="#">Cookie Policy</a>
+<a class="font-sans text-xs text-slate-500 hover:underline hover:text-slate-900 transition-colors" href="#">Contact Us</a>
+</nav>
+</div>
+</footer>
+</body></html>

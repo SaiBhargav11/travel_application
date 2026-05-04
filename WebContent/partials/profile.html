@@ -1,0 +1,86 @@
+<!-- Profile Page -->
+<div ng-init="init()">
+<main class="max-w-3xl mx-auto px-4 md:px-6 py-12">
+    <div class="bg-white border border-slate-200 rounded-xl p-8 shadow-sm">
+        <div class="flex items-center gap-4 mb-8 pb-8 border-b border-slate-100">
+            <div class="w-20 h-20 bg-primary rounded-full flex items-center justify-center">
+                <span class="material-symbols-outlined text-white text-4xl">person</span>
+            </div>
+            <div>
+                <h1 class="text-2xl font-bold text-primary">{{userForm.firstName}} {{userForm.lastName}}</h1>
+                <p class="text-slate-500">{{userForm.emailId}}</p>
+            </div>
+        </div>
+
+        <div class="space-y-6">
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                <div>
+                    <label class="block text-xs font-semibold text-slate-500 uppercase tracking-wider mb-2">Email ID</label>
+                    <input class="w-full px-4 py-3 border border-slate-200 rounded-lg bg-slate-50 text-slate-600" ng-model="userForm.emailId" disabled>
+                </div>
+                <div>
+                    <label class="block text-xs font-semibold text-slate-500 uppercase tracking-wider mb-2">First Name</label>
+                    <input class="w-full px-4 py-3 border border-slate-200 rounded-lg focus:ring-2 focus:ring-secondary/20 focus:border-secondary outline-none transition-all" ng-model="userForm.firstName" id="firstNameInput" disabled>
+                </div>
+                <div>
+                    <label class="block text-xs font-semibold text-slate-500 uppercase tracking-wider mb-2">Last Name</label>
+                    <input class="w-full px-4 py-3 border border-slate-200 rounded-lg focus:ring-2 focus:ring-secondary/20 focus:border-secondary outline-none transition-all" ng-model="userForm.lastName" id="lastNameInput" disabled>
+                </div>
+                <div>
+                    <label class="block text-xs font-semibold text-slate-500 uppercase tracking-wider mb-2">Contact Number</label>
+                    <input class="w-full px-4 py-3 border border-slate-200 rounded-lg focus:ring-2 focus:ring-secondary/20 focus:border-secondary outline-none transition-all" type="number" ng-model="userForm.contactNo" id="contactNoInput" disabled>
+                </div>
+                <div>
+                    <label class="block text-xs font-semibold text-slate-500 uppercase tracking-wider mb-2">Date of Birth</label>
+                    <input class="w-full px-4 py-3 border border-slate-200 rounded-lg bg-slate-50 text-slate-600" ng-model="userForm.dateOfBirth" disabled>
+                </div>
+                <div>
+                    <label class="block text-xs font-semibold text-slate-500 uppercase tracking-wider mb-2">Gender</label>
+                    <input class="w-full px-4 py-3 border border-slate-200 rounded-lg bg-slate-50 text-slate-600" ng-model="userForm.gender" disabled>
+                </div>
+            </div>
+        </div>
+
+        <div class="mt-8 pt-6 border-t border-slate-100 flex flex-wrap gap-4">
+            <button class="bg-primary text-white px-6 py-3 rounded-lg font-semibold hover:bg-slate-800 transition-colors" ng-click="validateFields()">
+                <span class="material-symbols-outlined text-sm align-middle mr-1">save</span> Save Changes
+            </button>
+            <button class="border border-slate-200 text-primary px-6 py-3 rounded-lg font-semibold hover:bg-slate-50 transition-colors" ng-click="enableFields()">
+                <span class="material-symbols-outlined text-sm align-middle mr-1">edit</span> Edit Profile
+            </button>
+            <button class="border border-slate-200 text-primary px-6 py-3 rounded-lg font-semibold hover:bg-slate-50 transition-colors" onclick="document.getElementById('pwdModal').style.display='block'">
+                <span class="material-symbols-outlined text-sm align-middle mr-1">lock</span> Change Password
+            </button>
+        </div>
+    </div>
+</main>
+
+<!-- Change Password Modal -->
+<div id="pwdModal" class="w3-modal">
+    <div class="flex items-center justify-center h-full">
+        <div class="bg-white rounded-xl p-8 shadow-2xl w-full max-w-md mx-4">
+            <div class="flex justify-between items-center mb-6">
+                <h2 class="text-lg font-bold text-primary">Change Password</h2>
+                <button onclick="document.getElementById('pwdModal').style.display='none'" class="text-slate-400 hover:text-slate-700">
+                    <span class="material-symbols-outlined">close</span>
+                </button>
+            </div>
+            <div class="space-y-4">
+                <div>
+                    <label class="block text-xs font-semibold text-slate-500 uppercase tracking-wider mb-2">Current Password</label>
+                    <input type="password" class="w-full px-4 py-3 border border-slate-200 rounded-lg focus:ring-2 focus:ring-secondary/20 focus:border-secondary outline-none" ng-model="currentPassword" placeholder="Current password">
+                </div>
+                <div>
+                    <label class="block text-xs font-semibold text-slate-500 uppercase tracking-wider mb-2">New Password</label>
+                    <input type="password" class="w-full px-4 py-3 border border-slate-200 rounded-lg focus:ring-2 focus:ring-secondary/20 focus:border-secondary outline-none" ng-model="newPassword" placeholder="New password">
+                </div>
+                <div>
+                    <label class="block text-xs font-semibold text-slate-500 uppercase tracking-wider mb-2">Confirm New Password</label>
+                    <input type="password" class="w-full px-4 py-3 border border-slate-200 rounded-lg focus:ring-2 focus:ring-secondary/20 focus:border-secondary outline-none" ng-model="confirmNewPassword" placeholder="Confirm new password">
+                </div>
+                <button class="w-full bg-primary text-white py-3 rounded-lg font-semibold hover:bg-slate-800 transition-colors" ng-click="changePassword()">Update Password</button>
+            </div>
+        </div>
+    </div>
+</div>
+</div>

@@ -1,0 +1,21 @@
+# render.yaml - Render Blueprint
+# Defines the LetsGo Travel web service for one-click deployment on Render.
+# Docs: https://render.com/docs/blueprint-spec
+
+services:
+  - type: web
+    name: letsgo-travel
+    runtime: docker
+    dockerfilePath: ./Dockerfile
+    plan: free                  # Change to "starter" or higher for production
+    healthCheckPath: /
+    envVars:
+      - key: PORT
+        value: 10000            # Render's default port; Tomcat binds to this
+
+      # DATA_DIR: writable directory for JSON data files (optional override).
+      # Defaults to /tmp/letsgo-data inside the container.
+      # On Render free tier this is ephemeral; data resets on each deploy.
+      # For persistence, mount a Render Disk and set DATA_DIR to its mount path.
+      - key: DATA_DIR
+        value: /tmp/letsgo-data

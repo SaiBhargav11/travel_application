@@ -1,0 +1,37 @@
+[
+  {
+    "passengerId": 1,
+    "bookingId": 1,
+    "name": "Demo User",
+    "age": 34,
+    "gender": "Male"
+  },
+  {
+    "passengerId": 2,
+    "bookingId": 2,
+    "name": "Demo User",
+    "age": 34,
+    "gender": "Male"
+  },
+  {
+    "passengerId": 3,
+    "bookingId": 2,
+    "name": "Alice Smith",
+    "age": 29,
+    "gender": "Female"
+  },
+  {
+    "passengerId": 4,
+    "bookingId": 3,
+    "name": "Alice Smith",
+    "age": 29,
+    "gender": "Female"
+  },
+  {
+    "passengerId": 5,
+    "bookingId": 3,
+    "name": "Bob Smith",
+    "age": 31,
+    "gender": "Male"
+  }
+]
