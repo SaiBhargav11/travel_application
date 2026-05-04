@@ -13,4 +13,22 @@
     <servlet-name>Jersey REST Service</servlet-name>
     <url-pattern>/api/*</url-pattern>
   </servlet-mapping>
+
+  <!-- MIME type mappings: required for Render/Docker (slim Tomcat image may lack defaults) -->
+  <mime-mapping><extension>js</extension><mime-type>application/javascript</mime-type></mime-mapping>
+  <mime-mapping><extension>mjs</extension><mime-type>application/javascript</mime-type></mime-mapping>
+  <mime-mapping><extension>css</extension><mime-type>text/css</mime-type></mime-mapping>
+  <mime-mapping><extension>html</extension><mime-type>text/html;charset=UTF-8</mime-type></mime-mapping>
+  <mime-mapping><extension>json</extension><mime-type>application/json</mime-type></mime-mapping>
+  <mime-mapping><extension>svg</extension><mime-type>image/svg+xml</mime-type></mime-mapping>
+  <mime-mapping><extension>woff</extension><mime-type>font/woff</mime-type></mime-mapping>
+  <mime-mapping><extension>woff2</extension><mime-type>font/woff2</mime-type></mime-mapping>
+  <mime-mapping><extension>ttf</extension><mime-type>font/ttf</mime-type></mime-mapping>
+  <mime-mapping><extension>ico</extension><mime-type>image/x-icon</mime-type></mime-mapping>
+  <mime-mapping><extension>png</extension><mime-type>image/png</mime-type></mime-mapping>
+  <mime-mapping><extension>jpg</extension><mime-type>image/jpeg</mime-type></mime-mapping>
+  <mime-mapping><extension>jpeg</extension><mime-type>image/jpeg</mime-type></mime-mapping>
+  <mime-mapping><extension>gif</extension><mime-type>image/gif</mime-type></mime-mapping>
+  <mime-mapping><extension>webp</extension><mime-type>image/webp</mime-type></mime-mapping>
+
 </web-app>
